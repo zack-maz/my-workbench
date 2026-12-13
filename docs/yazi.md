@@ -24,7 +24,9 @@ in files. For paths you already know, the shell is still faster.
 ## Starting and stopping
 
 ```sh
-yazi          # from the shell
+y             # from the shell — the wrapper in zsh/.zshrc (use this)
+y ~/somewhere # start in a given directory
+yazi          # bare binary: works, but can't change the shell's directory
 ```
 
 Inside Neovim, `<leader>-` (Space then `-`) opens yazi at the current file.
@@ -38,6 +40,9 @@ Inside Neovim, `<leader>-` (Space then `-`) opens yazi at the current file.
 
 That `q` behavior is the thing to internalize: browse to a directory, press `q`,
 and your shell is now there. It's a navigation tool as much as a file manager.
+This only works when you launch it as `y`: a program can't change its parent
+shell's directory, so the `y` function in `zsh/.zshrc` has yazi write its last
+directory to a temp file and `cd`s there after you quit.
 
 `~` is your safety net. It lists every binding, and you can type to filter it.
 

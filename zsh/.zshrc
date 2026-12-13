@@ -104,6 +104,16 @@ alias lg='lazygit'
 alias vim='nvim'
 alias v='nvim'
 
+# ── yazi: `y` opens the file manager; quit with q to cd into its last folder ─
+# (Q quits without changing directory.)
+function y() {
+  local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+  command yazi "$@" --cwd-file="$tmp"
+  IFS= read -r -d '' cwd < "$tmp"
+  [ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && builtin cd -- "$cwd"
+  rm -f -- "$tmp"
+}
+
 # Restart the mini past its FileVault unlock screen, so it comes back online on its own.
 # Never use `shutdown -r` there: it stops at the unlock screen with no network.
 mini-reboot() {
