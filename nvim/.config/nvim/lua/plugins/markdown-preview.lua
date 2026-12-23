@@ -1,4 +1,5 @@
--- Live markdown preview in the browser. <leader>mp toggles it.
+-- Live markdown preview in the browser. <leader>mp toggles it here,
+-- <leader>xp toggles it on the other Mac (see lua/config/peer_preview.lua).
 -- Build compiles the preview server via npm (node is at /opt/homebrew/bin).
 return {
   {
@@ -7,7 +8,18 @@ return {
     ft = { "markdown" },
     build = "cd app && /opt/homebrew/bin/npm install",
     keys = {
-      { "<leader>mp", "<cmd>MarkdownPreviewToggle<cr>", desc = "Markdown Preview Toggle" },
+      {
+        "<leader>mp",
+        "<cmd>MarkdownPreviewToggle<cr><cmd>lua require('config.peer_preview').prune()<cr>",
+        desc = "Markdown Preview Toggle",
+      },
+      {
+        "<leader>xp",
+        function()
+          require("config.peer_preview").toggle()
+        end,
+        desc = "Markdown Preview Toggle (other Mac)",
+      },
     },
     init = function()
       vim.g.mkdp_port = ""

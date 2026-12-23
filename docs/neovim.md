@@ -203,7 +203,16 @@ renders the current markdown file in a browser, live.
 
 | Key | Does |
 |---|---|
-| `<leader>mp` | Toggle the preview |
+| `<leader>mp` | Toggle the preview in this machine's browser |
+| `<leader>xp` | Toggle it in the *other* Mac's browser — zm-air from zm-mini, and the reverse |
+
+`<leader>xp` is for working over `herdr --remote`, where Neovim runs on one Mac
+and you're looking at the other.
+[`peer_preview.lua`](../nvim/.config/nvim/lua/config/peer_preview.lua) opens one
+ssh connection that reverse-forwards the preview's port and runs `open` on the
+far side, so the server itself never listens beyond `127.0.0.1`. Both keys share
+one server: use them together to preview on both Macs, but toggling either off
+closes both.
 
 Configured with `mkdp_refresh_slow = 0`, so it tracks the buffer as you type
 rather than only on save. Paired with a custom autocmd in
@@ -222,6 +231,7 @@ nvim/.config/nvim/
 │   ├── options.lua             settings (:set …)
 │   ├── keymaps.lua             your key bindings
 │   ├── autocmds.lua            automatic actions
+│   ├── peer_preview.lua        <leader>xp, markdown preview on the other Mac
 │   └── lazy.lua                plugin manager bootstrap
 └── lua/plugins/                one file per plugin, or group them
 ```

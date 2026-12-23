@@ -73,6 +73,8 @@ else is [stock LazyVim](https://www.lazyvim.org/keymaps). Beginner walkthrough i
 |---|---|
 | `<leader>` `-` | yazi, at the current file |
 | `<leader>` `c` `w` | yazi, in the working directory |
+| `<leader>` `m` `p` | Markdown preview in the browser |
+| `<leader>` `x` `p` | Markdown preview in the other Mac's browser |
 
 > `<leader>-` **overrides** LazyVim's stock "split below" — use `<C-w>s` for a
 > horizontal split. And do not also enable LazyVim's built-in yazi extra: both
